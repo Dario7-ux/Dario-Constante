@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darío Constante | Full Stack & Infrastructure</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { scroll-behavior: smooth; }
+        body { background-color: #020617; color: #f1f5f9; font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px -20px rgba(56, 189, 248, 0.4);
+        }
+        .nav-link { position: relative; transition: color 0.3s; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 2px;
+            bottom: -4px; left: 0; background: #38bdf8; transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .input-field {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            outline: none; transition: 0.3s;
+        }
+        .input-field:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2); }
+    </style>
+</head>
+<body class="selection:bg-sky-500/30">
+
+    <nav class="fixed w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter italic">D<span class="text-sky-500">C</span></div>
+            <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-widest">
+                <a href="#estudios" class="nav-link">Estudios</a>
+                <a href="#conocimientos" class="nav-link">Conocimientos</a>
+                <a href="#idiomas" class="nav-link">Idiomas</a>
+                <a href="#contacto" class="nav-link text-sky-400">Contratame</a>
+            </div>
+            <button class="md:hidden text-2xl"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="pt-40 pb-20 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <h2 class="text-sky-500 font-mono mb-4 text-lg">Disponible para Proyectos / Prácticas</h2>
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">Darío <br> Constante</h1>
+            <p class="text-slate-400 text-xl leading-relaxed mb-10">
+                Ingeniero en TI (ESPE). Especialista en automatización con <span class="text-white">Ansible</span>, 
+                infraestructura <span class="text-white">Linux</span> y desarrollo <span class="text-white">Full Stack</span>.
+            </p>
+            <div class="flex gap-4">
+                <a href="#contacto" class="bg-sky-600 hover:bg-sky-500 px-8 py-4 rounded-full font-bold transition shadow-lg shadow-sky-900/20">Solicitar Servicios</a>
+                <a href="https://github.com/tu-usuario" class="bg-slate-800 hover:bg-slate-700 px-8 py-4 rounded-full font-bold transition">GitHub</a>
+            </div>
+        </div>
+        <div class="relative group">
+            <div class="absolute -inset-1 bg-gradient-to-r from-sky-500 to-indigo-600 rounded-3xl blur opacity-25 group-hover:opacity-50 transition"></div>
+            <div class="relative bg-slate-900 rounded-3xl p-8 border border-white/10">
+                <div class="flex gap-2 mb-4">
+                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-amber-500"></div>
+                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                </div>
+                <code class="text-sm md:text-base text-sky-300">
+                    <span class="text-slate-500">// Automatización con Ansible</span><br>
+                    - name: Configurar Servidor Web<br>
+                    &nbsp;&nbsp;hosts: production<br>
+                    &nbsp;&nbsp;become: yes<br>
+                    &nbsp;&nbsp;tasks:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;- name: Instalar Nginx<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;apt: name=nginx state=latest
+                </code>
+            </div>
+        </div>
+    </section>
+
+    <section id="estudios" class="py-20 bg-slate-950 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 flex items-center gap-4">
+                <span class="w-12 h-1 bg-sky-500"></span> Formación Académica
+            </h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-2xl">
+                    <span class="text-sky-500 font-mono text-sm">2021 - Presente</span>
+                    <h3 class="text-2xl font-bold mt-2">Ingeniería en TIC</h3>
+                    <p class="text-slate-400 mt-2 italic text-sm">Universidad de las Fuerzas Armadas ESPE</p>
+                    <ul class="mt-4 space-y-2 text-slate-300">
+                        <li>• 5to Semestre en curso</li>
+                        <li>• Enfoque en Internetworking y Desarrollo de Software</li>
+                    </ul>
+                </div>
+                <div class="glass-card p-8 rounded-2xl border-l-4 border-l-indigo-500">
+                    <span class="text-indigo-400 font-mono text-sm">Certificación</span>
+                    <h3 class="text-2xl font-bold mt-2">Scrum Fundamentals</h3>
+                    <p class="text-slate-400 mt-2">SCRUMSTUDY</p>
+                    <p class="mt-4 text-slate-300 text-sm">Gestión ágil de proyectos y liderazgo de equipos técnicos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="conocimientos" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-right flex items-center justify-end gap-4">
+                Conocimientos Técnicos <span class="w-12 h-1 bg-sky-500"></span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-gears text-4xl text-sky-500 mb-6"></i>
+                    <h4 class="text-xl font-bold mb-4">Infraestructura & DevOps</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10 italic">Ansible</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10">Docker</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10 italic">Linux Admin</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10">Nginx/DNS</span>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-code-branch text-4xl text-indigo-500 mb-6"></i>
+                    <h4 class="text-xl font-bold mb-4">Desarrollo Web</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10">React</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10">Python</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10">Java</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10 italic">C#</span>
+                    </div>
+                </div>
+                <div class="glass-card p-8 rounded-2xl">
+                    <i class="fa-solid fa-database text-4xl text-amber-500 mb-6"></i>
+                    <h4 class="text-xl font-bold mb-4">Gestión de Datos</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10 italic">PostgreSQL</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10">MariaDB</span>
+                        <span class="px-3 py-1 bg-white/5 rounded text-xs border border-white/10">Azure Migración</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="idiomas" class="py-20 bg-slate-900/50 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-12 italic italic">Idiomas</h2>
+            <div class="flex flex-col md:flex-row justify-center gap-12">
+                <div>
+                    <div class="text-5xl font-black text-sky-500 mb-2">100%</div>
+                    <p class="font-bold">Español</p>
+                    <p class="text-slate-500 text-sm">Nativo / Lengua Materna</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-black text-indigo-500 mb-2">B1</div>
+                    <p class="font-bold">Inglés</p>
+                    <p class="text-slate-500 text-sm">Nivel Intermedio / Técnico</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-20 px-6">
+        <div class="max-w-3xl mx-auto text-center">
+            <div class="glass-card p-10 rounded-3xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 opacity-10 text-9xl">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </div>
+                <h2 class="text-4xl font-bold mb-2">¿Iniciamos un proyecto?</h2>
+                <p class="text-slate-400 mb-8">Elige cómo prefieres contactarme para discutir tu proyecto.</p>
+                
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button id="open-modal-btn" class="bg-sky-600 hover:bg-sky-500 px-8 py-4 rounded-full font-bold transition shadow-lg shadow-sky-900/20">
+                        Enviar Solicitud
+                    </button>
+                    <a href="https://wa.me/59395212914?text=Hola%20Dar%C3%ADo%2C%20quiero%20contratar%20tus%20servicios" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 px-8 py-4 rounded-full font-bold transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        Contratar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal de Contacto -->
+    <div id="modal-contact" class="fixed inset-0 bg-black/50 hidden justify-center items-center z-50 backdrop-blur-sm">
+        <div class="bg-slate-900 rounded-3xl p-10 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto border border-white/10 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-3xl font-bold">Cuéntame tu proyecto</h2>
+                <button id="close-modal-btn" class="text-2xl hover:text-sky-400 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="col-span-1">
+                    <label class="block text-sm mb-2 text-slate-300 italic">Nombre completo</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Ej. Juan Pérez" class="input-field w-full p-4 rounded-xl" required>
+                </div>
+                <div class="col-span-1">
+                    <label class="block text-sm mb-2 text-slate-300 italic">Correo de contacto</label>
+                    <input id="email" name="email" type="email" placeholder="ejemplo@correo.com" class="input-field w-full p-4 rounded-xl" required>
+                </div>
+                <div class="col-span-1">
+                    <label class="block text-sm mb-2 text-slate-300 italic">Área de Interés</label>
+                    <select id="area" name="area" class="input-field w-full p-4 rounded-xl text-slate-400" required>
+                        <option>Desarrollo Web</option>
+                        <option>Gestión de Base de Datos</option>
+                        <option>Administración de SO</option>
+                        <option>Infraestructura con Ansible</option>
+                    </select>
+                </div>
+                <div class="col-span-1">
+                    <label class="block text-sm mb-2 text-slate-300 italic">WhatsApp (opcional)</label>
+                    <input id="telefono" name="telefono" type="tel" placeholder="+593999999999" class="input-field w-full p-4 rounded-xl">
+                </div>
+                <div class="col-span-full">
+                    <label class="block text-sm mb-2 text-slate-300 italic">Mensaje / Detalles del Requerimiento</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Describe brevemente lo que necesitas..." class="input-field w-full p-4 rounded-xl" required></textarea>
+                </div>
+                <button type="submit" class="col-span-full bg-white text-slate-950 py-4 rounded-xl font-black uppercase tracking-widest hover:bg-sky-500 hover:text-white transition">
+                    Enviar Solicitud <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+                <p id="form-status" class="col-span-full text-sm text-slate-300 hidden"></p>
+            </form>
+        </div>
+    </div>
+
+    <footer class="py-12 border-t border-white/5 text-center text-slate-500">
+        <div class="flex justify-center gap-6 mb-6 text-xl">
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="#" class="hover:text-white transition"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:dxconstante@espe.edu.ec" class="hover:text-white transition"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <p class="text-sm">Diseñado por Darío Constante © 2024</p>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('modal-contact');
+        const openBtn = document.getElementById('open-modal-btn');
+        const closeBtn = document.getElementById('close-modal-btn');
+        const form = document.getElementById('contact-form');
+        const statusEl = document.getElementById('form-status');
+
+        openBtn.addEventListener('click', () => {
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        });
+
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const payload = {
+                nombre: document.getElementById('nombre').value.trim(),
+                email: document.getElementById('email').value.trim(),
+                area: document.getElementById('area').value,
+                telefono: document.getElementById('telefono').value.trim(),
+                mensaje: document.getElementById('mensaje').value.trim(),
+            };
+
+            statusEl.classList.remove('hidden', 'text-red-400', 'text-emerald-400');
+            statusEl.classList.add('text-slate-300');
+            statusEl.textContent = 'Enviando solicitud...';
+
+            try {
+                const response = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+
+                const raw = await response.text();
+                let result = {};
+
+                if (raw) {
+                    try {
+                        result = JSON.parse(raw);
+                    } catch (_error) {
+                        result = { error: 'Respuesta inesperada del servidor.' };
+                    }
+                }
+
+                if (!response.ok) {
+                    throw new Error(result.error || 'No se pudo enviar la solicitud.');
+                }
+
+                statusEl.classList.remove('text-slate-300', 'text-red-400');
+                statusEl.classList.add('text-emerald-400');
+                statusEl.textContent = '¡Listo! Mensaje enviado. Te responderé pronto.';
+                form.reset();
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }, 2000);
+            } catch (error) {
+                statusEl.classList.remove('text-slate-300', 'text-emerald-400');
+                statusEl.classList.add('text-red-400');
+                const networkError = 'No hay conexión con el backend.';
+                statusEl.textContent = error.message || networkError;
+            }
+        });
+    </script>
+
+</body>
+</html>
