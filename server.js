@@ -4,7 +4,7 @@ const path = require('path');
 const { Resend } = require('resend');
 
 const app = express();
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3010;
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -12,7 +12,40 @@ app.use(express.json());
 app.use(express.static(__dirname));
 
 app.get('/', (_req, res) => {
-  res.sendFile(path.join(__dirname, 'ndex.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.post('/api/base64/encode', (req, res) => {
+  const { text } = req.body || {};
+
+  if (typeof text !== 'string') {
+    return res.status(400).json({ error: 'Debes enviar "text" como string.' });
+  }
+
+  const encoded = Buffer.from(text, 'utf8').toString('base64');
+  return res.status(200).json({ ok: true, base64: encoded });
+});
+
+app.post('/api/base64/decode', (req, res) => {
+  const { base64 } = req.body || {};
+
+  if (typeof base64 !== 'string') {
+    return res.status(400).json({ error: 'Debes enviar "base64" como string.' });
+  }
+
+  const normalized = base64.replace(/\s+/g, '');
+  const isValidBase64 = /^[A-Za-z0-9+/]*={0,2}$/.test(normalized) && normalized.length % 4 === 0;
+
+  if (!isValidBase64) {
+    return res.status(400).json({ error: 'Cadena Base64 inválida.' });
+  }
+
+  try {
+    const decoded = Buffer.from(normalized, 'base64').toString('utf8');
+    return res.status(200).json({ ok: true, text: decoded });
+  } catch (_error) {
+    return res.status(400).json({ error: 'No se pudo decodificar la cadena Base64.' });
+  }
 });
 
 app.post('/api/contact', async (req, res) => {
@@ -23,7 +56,7 @@ app.post('/api/contact', async (req, res) => {
       return res.status(400).json({ error: 'Completa todos los campos requeridos.' });
     }
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: process.env.FROM_EMAIL || 'onboarding@resend.dev',
       to: [process.env.TO_EMAIL],
       subject: `Nueva solicitud - ${area}`,
